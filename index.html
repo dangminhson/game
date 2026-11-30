@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRYPTON 180</title>
+  <link rel="icon" type="image/x-icon" href="logos.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="cosmosCanvas" aria-hidden="true"></canvas>
+  <div class="cosmos-vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Observatory Header -->
+    <header class="topbar">
+      <div class="brand" id="brandBtn" role="button" tabindex="0" title="Về trạm điều khiển chính">
+        <div class="brand-atom" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(125,211,252,0.22)" stroke-width="1" stroke-dasharray="2 3"/>
+            <ellipse cx="24" cy="24" rx="18" ry="7.5" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="1.2" transform="rotate(-28 24 24)"/>
+            <ellipse cx="24" cy="24" rx="18" ry="7.5" fill="none" stroke="rgba(251,191,36,0.55)" stroke-width="1.2" transform="rotate(32 24 24)"/>
+            <circle cx="24" cy="24" r="4.5" fill="#7dd3fc"/>
+            <circle cx="38" cy="17" r="2" fill="#fbbf24"/>
+            <circle cx="10" cy="31" r="1.8" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-code">OBSERVATORY // Z=01→36</div>
+          <h1>KRYPTON 180</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnReference" class="obs-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="1.5"/>
+            <path d="M3 9h18M8 9v11M14 9v11"/>
+          </svg>
+          <span>Quang phổ 36 nguyên tố</span>
+        </button>
+        <button id="btnSound" class="obs-btn obs-btn-icon" type="button" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh">
+          <span id="soundIconWrap"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: OBSERVATORY BRIEFING -->
+    <main id="screenHome" class="screen active">
+      <section class="observatory-hero">
+        <div class="corner-tick tl"></div><div class="corner-tick tr"></div>
+        <div class="corner-tick bl"></div><div class="corner-tick br"></div>
+
+        <div class="hero-layout">
+          <div class="hero-left">
+            <div class="telemetry-kicker">
+              <span class="pulse-dot"></span>
+              STELLAR NUCLEOSYNTHESIS • TỐI ĐA 180.00 GIÂY / LƯỢT
+            </div>
+            <h2>
+              Chinh phục 36 nguyên tố từ
+              <span class="hl-h">Hydrogen</span> đến <span class="hl-kr">Krypton</span>
+            </h2>
+            <p class="hero-desc">
+              Bốn chế độ thử thách từ phản xạ quang phổ, đua tốc độ bảng tuần hoàn đến phòng thủ thiên thạch và phân luồng hố đen — tất cả giới hạn trong <strong>03:00.00</strong> đồng hồ bấm giờ.
+            </p>
+
+            <div class="spectral-preview" aria-hidden="true">
+              <span class="sp-label">VẠCH PHỔ THAM CHIẾU H → Kr</span>
+              <div class="sp-band"></div>
+            </div>
+
+            <div class="shortcuts-strip">
+              <span>PHÍM TẮT:</span>
+              <kbd>1</kbd>–<kbd>6</kbd> Chọn / Bắn đạn
+              <span class="sep">•</span>
+              <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> Cổng Hố Đen
+              <span class="sep">•</span>
+              <kbd>Q</kbd> Xúc tác • <kbd>W</kbd> Quang phổ
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="home-orbit-stage" aria-hidden="true">
+              <div class="orbit-ring r1"><span class="e-dot"></span></div>
+              <div class="orbit-ring r2"><span class="e-dot"></span><span class="e-dot e2"></span></div>
+              <div class="orbit-ring r3"><span class="e-dot"></span></div>
+              <div class="orbit-ring r4"><span class="e-dot"></span></div>
+              <div class="core-nucleus">
+                <span class="core-z">Z = 36</span>
+                <strong>Kr</strong>
+                <small>2·8·18·8</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-deck">
+          <article class="deck-card deck-speedrun">
+            <div class="deck-top">
+              <span class="deck-id">01 // CHRONOMETER</span>
+              <span class="deck-record" id="bestSpeedrunLabel">KỶ LỤC: —</span>
+            </div>
+            <h3>Đua Tốc Độ 1 → 36</h3>
+            <p>Đồng hồ đếm xuôi từ <code>00:00.00</code>. Hoàn tất đủ 36 nguyên tố theo chuỗi H → Kr trước khi lò chạm ngưỡng <code>03:00.00</code>.</p>
+            <div class="deck-specs">
+              <span>3 Chặng H→Kr</span>
+              <span>Sai: +3.0s</span>
+              <span>Combo 5: Đóng băng</span>
+            </div>
+            <button id="btnStartSpeedrun" class="action-btn action-primary" type="button">
+              <span>KHỞI CHẠY SPEEDRUN</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </article>
+
+          <article class="deck-card deck-survival">
+            <div class="deck-top">
+              <span class="deck-id">02 // COUNTDOWN 180s</span>
+              <span class="deck-record" id="bestSurvivalLabel">ĐIỂM CAO: —</span>
+            </div>
+            <h3>Sinh Tồn Hạt Nhân</h3>
+            <p>Đồng hồ đếm ngược <code>03:00.00</code>. Nhận diện ngẫu nhiên 36 nguyên tố theo cấu hình e⁻, tính chất và phản ứng.</p>
+            <div class="deck-specs">
+              <span>Đúng: +1.0s</span>
+              <span>Sai: -3.0s</span>
+              <span>Hệ số x2 từ 5x</span>
+            </div>
+            <button id="btnStartSurvival" class="action-btn action-amber" type="button">
+              <span>KÍCH HOẠT SINH TỒN</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </article>
+
+          <article class="deck-card deck-orbital">
+            <div class="deck-top">
+              <span class="deck-id">03 // ARCADE DEFENSE</span>
+              <span class="deck-record" id="bestOrbitalLabel">ĐIỂM CAO: —</span>
+            </div>
+            <h3>Phòng Thủ Quỹ Đạo</h3>
+            <p>Thiên thạch mang số hiệu <code>Z</code> và manh mối hóa học lao từ 4 phía vào lõi trạm. Bắn đúng đạn ký hiệu để đánh chặn trong <code>03:00.00</code>.</p>
+            <div class="deck-specs">
+              <span>3 Lớp Giáp</span>
+              <span>Bão chuyển tiếp 3d</span>
+              <span>Phím 1–6 bắn tia</span>
+            </div>
+            <button id="btnStartOrbital" class="action-btn action-teal" type="button">
+              <span>VÀO TRẬN PHÒNG THỦ</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </article>
+
+          <article class="deck-card deck-gravity">
+            <div class="deck-top">
+              <span class="deck-id">04 // BLACK HOLE SORT</span>
+              <span class="deck-record" id="bestGravityLabel">ĐIỂM CAO: —</span>
+            </div>
+            <h3>Băng Chuyền Hố Đen</h3>
+            <p>Các hạt nguyên tố trôi liên tục về chân trời sự kiện. Bẻ lái qua đúng 4 cổng phân loại trước khi bị hố đen nuốt chửng.</p>
+            <div class="deck-specs">
+              <span>Đổi luật mỗi 45s</span>
+              <span>3 Lá chắn</span>
+              <span>Phím A S D F / 1–4</span>
+            </div>
+            <button id="btnStartGravity" class="action-btn action-violet" type="button">
+              <span>MỞ BĂNG CHUYỀN</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: GAMEPLAY CONSOLE -->
+    <main id="screenPlay" class="screen">
+      <!-- Telemetry HUD -->
+      <section class="hud-bar">
+        <div class="chrono-panel" id="timerBox">
+          <div class="chrono-head">
+            <span class="chrono-label" id="timerLabel">CHRONOMETER // MET</span>
+            <span class="chrono-sub" id="timerSub">GIỚI HẠN 03:00.00</span>
+          </div>
+          <div class="chrono-readout" id="timerDisplay">00:00.00</div>
+          <div class="chrono-track">
+            <div class="chrono-fill" id="timerBarFill"></div>
+          </div>
+        </div>
+
+        <div class="telemetry-cluster">
+          <div class="tele-box" id="progressBox">
+            <span class="tele-k" id="progressLabel">NGUYÊN TỐ</span>
+            <strong class="tele-v" id="progressValue">1 / 36</strong>
+          </div>
+          <div class="tele-box" id="shieldBox" hidden>
+            <span class="tele-k">LÁ CHẮN</span>
+            <strong class="tele-v" id="shieldValue">3 / 3</strong>
+          </div>
+          <div class="tele-box" id="comboPill">
+            <span class="tele-k">CHUỖI HỢP HẠCH</span>
+            <strong class="tele-v" id="comboValue">0x</strong>
+          </div>
+          <div class="tele-box">
+            <span class="tele-k">NĂNG LƯỢNG</span>
+            <strong class="tele-v" id="scoreValue">0</strong>
+          </div>
+          <button id="btnQuit" class="obs-btn obs-btn-danger" type="button" title="Ngắt phản ứng">
+            NGẮT LÒ
+          </button>
+        </div>
+      </section>
+
+      <!-- QUIZ STAGE (Modes 1 & 2) -->
+      <div id="quizStageWrap">
+        <section class="star-array-panel" aria-label="Bản đồ sao 36 nguyên tố">
+          <div class="array-head">
+            <span id="stageBadge" class="stage-tag">CHẶNG I • TỔNG HỢP NHẸ (H → Ne)</span>
+            <div class="array-legend">
+              <span><i class="lg lg-done"></i> Đã tổng hợp</span>
+              <span><i class="lg lg-now"></i> Đang dò</span>
+              <span><i class="lg lg-todo"></i> Chưa mở</span>
+            </div>
+          </div>
+          <div id="miniPeriodicGrid" class="mini-periodic-grid"></div>
+        </section>
+
+        <section class="reactor-stage" id="playStage">
+          <div class="spectro-panel" id="promptCard">
+            <div class="spectral-line-bar" id="spectralLineBar"></div>
+            <div class="spectro-top">
+              <span class="prompt-type" id="promptType">QUANG PHỔ PHÁT XẠ</span>
+              <span class="origin-readout" id="originReadout">NGUỒN GỐC: —</span>
+              <span class="freeze-banner" id="freezeBanner">CRYO-STASIS 0°K • ĐÓNG BĂNG ĐỒNG HỒ</span>
+            </div>
+
+            <div class="spectro-body">
+              <div class="atom-scope" aria-hidden="true">
+                <div id="atomVisualizer" class="atom-visualizer"></div>
+                <div class="shell-readout" id="shellReadout">LỚP VỎ e⁻: —</div>
+              </div>
+
+              <div class="prompt-copy">
+                <div class="prompt-badge" id="promptBadge">Z = 1</div>
+                <h2 class="prompt-title" id="promptTitle">Hydrogen (Hiđro)</h2>
+                <p class="prompt-clue" id="promptClue">Nguyên tố nhẹ nhất vũ trụ...</p>
+                <div class="feedback-toast" id="feedbackToast" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="options-grid" id="optionsGrid"></div>
+        </section>
+      </div>
+
+      <!-- ARCADE STAGE (Modes 3 & 4) -->
+      <div id="arcadeStageWrap" hidden>
+        <section class="arcade-panel">
+          <div class="arcade-topbar">
+            <span class="arcade-wave" id="arcadePhaseBadge">WAVE 1 // H → Ne</span>
+            <span class="freeze-banner" id="arcadeFreezeBanner">CRYO-STASIS 0°K • LÀM CHẬM &amp; ĐÓNG BĂNG</span>
+            <span class="arcade-hint" id="arcadeToast">Sẵn sàng đánh chặn!</span>
+          </div>
+
+          <div class="arcade-canvas-wrap">
+            <canvas id="arcadeCanvas"></canvas>
+            <div class="arcade-banner-overlay" id="arcadeOverlay" hidden>
+              <strong id="arcadeOverlayTitle">CHUYỂN LUẬT PHÂN LOẠI!</strong>
+              <span id="arcadeOverlaySub">Chuẩn bị...</span>
+            </div>
+          </div>
+
+          <!-- Orbital Defense Controls (6 Laser Ammo) -->
+          <div id="orbitalControls" class="orbital-controls" hidden></div>
+
+          <!-- Gravity Sort Controls (4 Quantum Gates) -->
+          <div id="gravityControls" class="gravity-controls" hidden></div>
+        </section>
+      </div>
+
+      <!-- Shared Power-ups Dock -->
+      <div class="tools-dock">
+        <button id="btnCatalyst" class="tool-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 3h6M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 20h11.6a2 2 0 0 0 1.7-2.5L14 8V3"/>
+            <path d="M7.5 14h9"/>
+          </svg>
+          <span id="catalystLabel">Xúc tác (Bỏ qua)</span>
+          <kbd>Q</kbd>
+          <em id="catalystCount">1</em>
+        </button>
+
+        <button id="btnSpectrum" class="tool-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 3 3 19 21 19"/>
+            <path d="M12 3v16"/>
+          </svg>
+          <span id="spectrumLabel">Lọc quang phổ (-50%)</span>
+          <kbd>W</kbd>
+          <em id="spectrumCount">1</em>
+        </button>
+      </div>
+    </main>
+
+    <!-- SCREEN 3: POST-MISSION TELEMETRY -->
+    <main id="screenResult" class="screen">
+      <section class="result-console">
+        <div class="corner-tick tl"></div><div class="corner-tick tr"></div>
+        <div class="corner-tick bl"></div><div class="corner-tick br"></div>
+
+        <div class="result-status" id="resultStatusBadge">MISSION COMPLETE</div>
+        <h2 id="resultHeadline">Đã chạm tới Krypton (Kr)!</h2>
+        <p id="resultSubline" class="result-sub"></p>
+
+        <div class="result-metrics">
+          <div class="metric-cell primary">
+            <span class="metric-k" id="resultTimeLabel">THỜI GIAN BẤM GIỜ</span>
+            <strong class="metric-v" id="resultTimeValue">00:00.00</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">CẤP BẬC QUAN SÁT</span>
+            <strong class="metric-v" id="resultRankValue">—</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">CHÍNH XÁC / TỐC ĐỘ</span>
+            <strong class="metric-v" id="resultAccValue">—</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-k">NĂNG LƯỢNG / MAX COMBO</span>
+            <strong class="metric-v" id="resultScoreValue">—</strong>
+          </div>
+        </div>
+
+        <div class="review-panel">
+          <h3>NHẬT KÝ QUANG PHỔ — NGUYÊN TỐ CẦN CỦNG CỐ</h3>
+          <div id="reviewList" class="review-list"></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btnPlayAgain" class="action-btn action-primary" type="button">KHỞI CHẠY LẠI LƯỢT MỚI</button>
+          <button id="btnSwitchHome" class="obs-btn" type="button">VỀ TRẠM QUAN SÁT</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: 36 ELEMENTS SPECTRAL ATLAS -->
+  <div id="refModal" class="modal" hidden>
+    <div class="modal-backdrop" id="refBackdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="refTitle">
+      <div class="modal-header">
+        <div>
+          <div class="telemetry-kicker">SPECTRAL ATLAS // Z = 01 → 36</div>
+          <h2 id="refTitle">Bản Đồ 36 Nguyên Tố Vũ Trụ (Chu kỳ 1 → 4)</h2>
+          <p class="modal-sub">Chọn một nguyên tố để quan sát cấu trúc lớp electron, nguồn gốc hình thành sao và mẹo ghi nhớ.</p>
+        </div>
+        <button id="btnCloseRef" class="obs-btn" type="button">ĐÓNG [ESC]</button>
+      </div>
+      <div id="refGrid" class="ref-periodic-grid"></div>
+      <div id="refInspector" class="ref-inspector">
+        Chọn một ô nguyên tố phía trên để phân tích phổ và nguồn gốc vũ trụ.
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="arcade.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
