@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "players": {
+      "$key": {
+        ".read": true,
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['name','ts']) && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 16"
+      }
+    },
+    "scores": {
+      ".read": true,
+      "$mode": {
+        ".indexOn": ["score", "timeMs"],
+        "$key": {
+          ".write": "$mode.matches(/^(speedrun|survival|orbital|gravity)$/) && root.child('players').child($key).exists() && newData.exists() && (!data.exists() || ($mode === 'speedrun' ? newData.child('timeMs').val() < data.child('timeMs').val() : newData.child('score').val() > data.child('score').val()))",
+          ".validate": "newData.hasChildren(['name','score','ts']) && newData.child('name').val() === root.child('players').child($key).child('name').val() && newData.child('score').isNumber() && newData.child('score').val() >= 0 && newData.child('score').val() <= 1000000 && ($mode !== 'speedrun' || (newData.child('timeMs').isNumber() && newData.child('timeMs').val() > 0 && newData.child('timeMs').val() <= 180000))"
+        }
+      }
+    }
+  }
+}
